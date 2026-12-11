@@ -21,6 +21,9 @@ pre-commit:
                 - &python_checks
                   name: by file contents
                   file_types: text/x-python
+                  exclude: &python_globs
+                    - "*.py"
+                    - "*.pyi"
                   group:
                     jobs:
                       - name: ruff-check
@@ -32,9 +35,8 @@ pre-commit:
                 - <<: *python_checks
                   name: by filename (glob)
                   file_types: text
-                  glob:
-                    - "*.py"
-                    - "*.pyi"
+                  glob: *python_globs
+                  exclude:
 
           - name: rumdl
             glob:
@@ -49,6 +51,11 @@ pre-commit:
                 - &shell_checks
                   name: by file contents
                   file_types: text/x-shellscript
+                  exclude: &shell_globs
+                    - "*.sh"
+                    - "*.sh.in"
+                    - "*.bash"
+                    - "*.bash.in"
                   group:
                     jobs:
                       - name: shfmt
@@ -58,11 +65,8 @@ pre-commit:
                 - <<: *shell_checks
                   name: by filename (glob)
                   file_types: text
-                  glob:
-                    - "*.sh"
-                    - "*.sh.in"
-                    - "*.bash"
-                    - "*.bash.in"
+                  glob: *shell_globs
+                  exclude:
 
     - name: typos
       file_types: text
