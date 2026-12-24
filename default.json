@@ -56,6 +56,14 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "Do not pin digests of partially versioned GitHub actions",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchCurrentValue": "!/^v?\\d+\\.\\d+\\.\\d+",
+      "pinDigests": false
     }
   ]
 }
