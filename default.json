@@ -36,10 +36,7 @@
     {
       "matchDepNames": [
         "@dprint/*",
-        "dprint-plugin-*",
-        "dprint/dprint-plugin-*", // TODO: to be removed when usages updated to npm
-        "g-plane/pretty_yaml", // TODO: to be removed when usages updated to npm
-        "scop/shebang" // TODO: to be removed when available in npm and usages updated
+        "dprint-plugin-*"
       ],
       "groupName": "dprint plugins"
     },
